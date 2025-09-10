@@ -1,0 +1,504 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hammer & The Nail</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .book-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .page {
+            background: #fefefe;
+            padding: 60px 50px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+            position: relative;
+            border-left: 5px solid #d4af37;
+        }
+
+        .page:nth-child(even) {
+            border-left: 5px solid #8b4513;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title-page {
+            text-align: center;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            border: none;
+        }
+
+        .main-title {
+            font-size: 3.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.4em;
+            font-style: italic;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .page-number {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 1.1em;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .page-content {
+            line-height: 1.8;
+            font-size: 1.2em;
+        }
+
+        .dialogue {
+            font-style: italic;
+            color: #2c3e50;
+            border-left: 3px solid #3498db;
+            padding-left: 20px;
+            margin: 20px 0;
+        }
+
+        .sound-effect {
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+            color: #e74c3c;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .reflection-page {
+            background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+            color: white;
+            border: none;
+        }
+
+        .reflection-title {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .questions {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .questions h3 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .question {
+            font-size: 1.3em;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .contact-page {
+            background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+            color: #2c3e50;
+            border: none;
+            text-align: center;
+        }
+
+        .hammer-nail-icon {
+            font-size: 4em;
+            margin: 20px 0;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.9);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: #d4af37;
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .page {
+                padding: 40px 30px;
+                margin: 15px 0;
+            }
+            
+            .main-title {
+                font-size: 2.5em;
+            }
+            
+            .page-content {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="book-container">
+        <!-- Title Page -->
+        <div class="page title-page">
+            <div class="hammer-nail-icon">🔨📍</div>
+            <h1 class="main-title">The Hammer & The Nail</h1>
+            <p class="subtitle">A Parable About Pain, Purpose, and Precision</p>
+        </div>
+
+        <!-- Page 1 -->
+        <div class="page">
+            <div class="page-number">1</div>
+            <div class="page-content">
+                In the quiet stillness of a forgotten workshop, a small silver nail lay alone on a wooden table. He stared at the ceiling, wondering aloud:
+                <div class="dialogue">"Why am I even here? Day after day, I do nothing. I just... lie here."</div>
+            </div>
+        </div>
+
+        <!-- Page 2 -->
+        <div class="page">
+            <div class="page-number">2</div>
+            <div class="page-content">
+                Across the table, a heavy hammer rested in silence. His head was worn but proud.
+                <br><br>
+                The nail turned and asked, <span class="dialogue">"Do you know what I'm for? Why I was made?"</span>
+            </div>
+        </div>
+
+        <!-- Page 3 -->
+        <div class="page">
+            <div class="page-number">3</div>
+            <div class="page-content">
+                The hammer looked at him with wise, steady eyes.
+                <div class="dialogue">"You'll find out soon enough," he said. "But you must be ready."</div>
+            </div>
+        </div>
+
+        <!-- Page 4 -->
+        <div class="page">
+            <div class="page-number">4</div>
+            <div class="page-content">
+                Suddenly, a large human hand reached into the workshop.
+                <br><br>
+                The nail was plucked from the table and placed against a wooden beam. The hammer was raised into the air.
+                <div class="dialogue">"Wait... what is happening?!"</div>
+            </div>
+        </div>
+
+        <!-- Page 5 -->
+        <div class="page">
+            <div class="page-number">5</div>
+            <div class="page-content">
+                <div class="sound-effect">THUD!</div>
+                The hammer struck the nail's head. The impact echoed.
+                <div class="dialogue">"Ouch! That hurts!"</div>
+            </div>
+        </div>
+
+        <!-- Page 6 -->
+        <div class="page">
+            <div class="page-number">6</div>
+            <div class="page-content">
+                <div class="dialogue">"I'm not striking you to hurt you," said the hammer. "I'm striking you to help you."</div>
+                <div class="dialogue">"Help me?! This feels like pain!"</div>
+            </div>
+        </div>
+
+        <!-- Page 7 -->
+        <div class="page">
+            <div class="page-number">7</div>
+            <div class="page-content">
+                <div class="dialogue">"Sometimes pain is part of purpose," the hammer replied. "You were never meant to stay on the surface."</div>
+                <div class="dialogue">"But I'm being driven down... I'm sinking."</div>
+            </div>
+        </div>
+
+        <!-- Page 8 -->
+        <div class="page">
+            <div class="page-number">8</div>
+            <div class="page-content">
+                <div class="dialogue">"Yes," said the hammer. "Because only by going deep can you hold things together."</div>
+            </div>
+        </div>
+
+        <!-- Page 9 -->
+        <div class="page">
+            <div class="page-number">9</div>
+            <div class="page-content">
+                Strike after strike, the nail felt pressure, heat, and fear. He wanted to scream. He wanted to escape.
+                <div class="dialogue">"This is too much," he whispered.</div>
+            </div>
+        </div>
+
+        <!-- Page 10 -->
+        <div class="page">
+            <div class="page-number">10</div>
+            <div class="page-content">
+                <div class="dialogue">"I know," said the hammer gently. "But something beautiful is being built — and you are a part of it."</div>
+            </div>
+        </div>
+
+        <!-- Page 11 -->
+        <div class="page">
+            <div class="page-number">11</div>
+            <div class="page-content">
+                The hammer finally stopped. Silence returned to the room.
+                <br><br>
+                The nail was now embedded deep, holding two beams together — strong, invisible, necessary.
+                <div class="dialogue">"Did I do that?" he asked.</div>
+            </div>
+        </div>
+
+        <!-- Page 12 -->
+        <div class="page">
+            <div class="page-number">12</div>
+            <div class="page-content">
+                <div class="dialogue">"Yes," said the hammer. "You are what keeps it all from falling apart. Without you, none of this holds."</div>
+            </div>
+        </div>
+
+        <!-- Page 13 -->
+        <div class="page">
+            <div class="page-number">13</div>
+            <div class="page-content">
+                The hand lifted the finished piece: a small, bright birdhouse.
+                <br><br>
+                From a distance, it looked simple. But the nail knew what it took to hold it all together.
+                <br><br>
+                A bird landed inside and chirped. 🐦
+            </div>
+        </div>
+
+        <!-- Page 14 -->
+        <div class="page">
+            <div class="page-number">14</div>
+            <div class="page-content">
+                The nail smiled quietly from within the wood.
+                <br><br>
+                He no longer feared the strikes.
+                <br><br>
+                He understood them.
+            </div>
+        </div>
+
+        <!-- Page 15 - Reflection -->
+        <div class="page reflection-page">
+            <div class="page-number">15</div>
+            <h2 class="reflection-title">Reflection</h2>
+            <div class="page-content">
+                Most people stay on the surface.
+                <br><br>
+                They avoid discomfort. They fear going deep. They chase safety, pleasure, popularity. But in doing so, they miss their purpose.
+                <br><br>
+                They live loud but empty lives. Busy but disconnected. Seen, but not grounded.
+            </div>
+        </div>
+
+        <!-- Page 16 -->
+        <div class="page reflection-page">
+            <div class="page-number">16</div>
+            <div class="page-content">
+                But those who are willing to endure a few well-placed strikes — those who choose depth over noise — are the ones who hold things together.
+                <br><br>
+                Your pressure might not be punishment. It might be precision.
+                <br><br>
+                <strong>You're not being buried. You're being planted.</strong>
+            </div>
+        </div>
+
+        <!-- Page 17 - Questions -->
+        <div class="page reflection-page">
+            <div class="page-number">17</div>
+            <div class="questions">
+                <h3>Reflect on These Questions:</h3>
+                <div class="question">🔨 What is your hammer?</div>
+                <div class="question">💪 What pressure is shaping you?</div>
+                <div class="question">💡 What truth is trying to drive you deeper?</div>
+                <br>
+                <p>Write it. Reflect on it. Embrace it.</p>
+                <p><strong>Because your life might be the foundation someone else is depending on.</strong></p>
+            </div>
+        </div>
+
+        <!-- Page 18 - Contact -->
+        <div class="page contact-page">
+            <div class="page-number">18</div>
+            <div class="hammer-nail-icon">🏗️</div>
+            <div class="page-content">
+                <h2>Build Something Meaningful</h2>
+                <br>
+                <p>To create branded storytelling books, apps, or websites like this one — for your team, your mission, or your movement — contact:</p>
+                <br>
+                <p><strong>info@victoryhourmedia.com</strong></p>
+                <p><strong>www.victoryhourmedia.com</strong></p>
+                <br>
+                <p><em>Let's build something meaningful together.</em></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="scrollToTop()">📖 Start</button>
+        <button class="nav-btn" onclick="scrollToReflection()">💭 Reflect</button>
+        <button class="nav-btn" onclick="scrollToEnd()">🏁 End</button>
+    </div>
+
+    <script>
+        // Update progress bar based on scroll
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = scrollTop / docHeight;
+            document.getElementById('progressBar').style.width = (scrollPercent * 100) + '%';
+        });
+
+        // Animate pages on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0s';
+                }
+            });
+        });
+
+        document.querySelectorAll('.page').forEach(page => {
+            observer.observe(page);
+        });
+
+        // Navigation functions
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToReflection() {
+            const reflectionPage = document.querySelector('.reflection-page');
+            reflectionPage.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToDiscussion() {
+            const discussionPage = document.querySelector('.discussion-guide');
+            discussionPage.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToEnd() {
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        // Interactive prompt expansion
+        function togglePrompt(element) {
+            element.classList.toggle('expanded');
+        }
+
+        // Tab navigation for discussion guide
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Save journal entries to localStorage (if available)
+        document.addEventListener('DOMContentLoaded', function() {
+            const journalAreas = document.querySelectorAll('.journal-area');
+            
+            journalAreas.forEach((textarea, index) => {
+                // Load saved content
+                const savedContent = localStorage.getItem(`journal_${index}`);
+                if (savedContent) {
+                    textarea.value = savedContent;
+                }
+                
+                // Save content on change
+                textarea.addEventListener('input', function() {
+                    localStorage.setItem(`journal_${index}`, textarea.value);
+                });
+            });
+        });
+
+        // Add staggered animation delays
+        document.querySelectorAll('.page').forEach((page, index) => {
+            page.style.animationDelay = (index * 0.2) + 's';
+        });
+    </script>
+</body>
+</html>
